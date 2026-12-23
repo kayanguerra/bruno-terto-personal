@@ -1,0 +1,19 @@
+---
+import Texto from '../layouts/Texto.astro';
+import Pendente from '../components/Pendente.astro';
+import { site } from '../content/site';
+const { contato } = site;
+---
+<Texto titulo={`Política de privacidade | ${site.nome}`} descricao="Como os dados enviados pelo formulário de contato são usados." cabecalho="Política de privacidade">
+  <Pendente>Modelo inicial, para revisar antes de publicar</Pendente>
+  <h2>O que é coletado</h2>
+  <p>Somente o que você escreve no formulário: nome, telefone, modalidades de interesse e mensagem. O site não usa cookies de rastreamento nem publicidade.</p>
+  <h2>Para que serve</h2>
+  <p>Para responder ao seu contato sobre treinamento. Os dados não são vendidos nem usados para outra finalidade.</p>
+  <h2>Por onde passa</h2>
+  <p>A mensagem segue pelo WhatsApp ou por um serviço de envio de formulários, conforme o canal ativo no site.</p>
+  <h2>Seus direitos</h2>
+  <p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento{contato.email ? <> pelo e-mail <a href={`mailto:${contato.email}`}>{contato.email}</a></> : ' pelos canais da página de contato'}.</p>
+  <h2>Saúde</h2>
+  <p>Não envie laudos ou informações médicas por aqui. Esse assunto fica para a conversa direta com o profissional.</p>
+</Texto>

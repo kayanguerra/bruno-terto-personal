@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo/logo-amarela.png';
+import { site } from '../content/site';
+import { secoes } from '../lib/secoes';
+interface Props { base?: string }
+const { base = '' } = Astro.props;
+const itens = [...secoes, { id: 'contato', nome: 'Contato' }];
+---
+<header class="topo" data-topo>
+  <div class="caixa linha">
+    <a class="marca" href={`${base}#inicio`}>
+      <Image src={logo} alt={`${site.nome} Personal, página inicial`} widths={[180, 360, 540]} sizes="170px" loading="eager" />
+    </a>
+    <button class="abre" type="button" aria-expanded="false" aria-controls="menu" data-abre>
+      <span class="sr">Menu</span><i></i><i></i>
+    </button>
+    <nav id="menu" aria-label="Principal">
+      <ul>{itens.map((s) => <li><a href={`${base}#${s.id}`}>{s.nome}</a></li>)}</ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const topo = document.querySelector<HTMLElement>('[data-topo]')!;
+  const abre = topo.querySelector<HTMLButtonElement>('[data-abre]')!;
+  let antes = scrollY;
+
+  const menu = (aberto: boolean) => {
+    abre.setAttribute('aria-expanded', String(aberto));
+    topo.classList.toggle('aberto', aberto);
+    document.documentElement.style.overflow = aberto ? 'hidden' : '';
+  };
+  abre.addEventListener('click', () => menu(!topo.classList.contains('aberto')));
+  topo.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => menu(false)));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && topo.classList.contains('aberto')) { menu(false); abre.focus(); }
+  });
+  matchMedia('(min-width: 900px)').addEventListener('change', () => menu(false));
+
+  const rolar = () => {
+    const y = scrollY;
+    topo.classList.toggle('compacto', y > 60);
+    if (Math.abs(y - antes) > 6) {
+      topo.classList.toggle('oculto', y > antes && y > 500 && !topo.classList.contains('aberto'));
+      antes = y;
+    }
+  };
+  addEventListener('scroll', rolar, { passive: true });
+  rolar();
+  topo.addEventListener('focusin', () => topo.classList.remove('oculto'));
+</script>
+
+<style>
+  .topo { position: fixed; inset: 0 0 auto; z-index: 20; transition: transform 0.45s var(--suave), background 0.3s; }
+  .topo.compacto { background: var(--preto); }
+  .topo.oculto { transform: translateY(-101%); }
+  .linha { display: flex; justify-content: space-between; align-items: flex-start; padding-block: 24px; transition: padding 0.4s var(--suave); }
+  .compacto .linha { padding-block: 10px; align-items: center; }
+  .marca { position: relative; z-index: 2; display: block; width: 168px; transition: width 0.4s var(--suave); }
+  .compacto .marca { width: 88px; }
+  nav ul { display: flex; gap: clamp(18px, 2.4vw, 38px); }
+  nav a { display: block; padding: 10px 0; text-decoration: none; font-weight: 600; font-size: 1rem; background: linear-gradient(var(--amarelo), var(--amarelo)) 0 calc(100% - 6px) / 0 3px no-repeat; transition: background-size 0.35s var(--suave); }
+  nav a:hover { background-size: 100% 3px; }
+  .abre { display: none; }
+
+  @media (max-width: 899px) {
+    .marca { width: 132px; }
+    .linha { padding-block: 18px; }
+    .compacto .marca { width: 80px; }
+    .abre { position: relative; z-index: 2; display: grid; place-content: center; gap: 8px; width: 52px; height: 52px; margin-right: -10px; background: none; border: 0; cursor: pointer; }
+    .abre i { width: 30px; height: 3px; background: var(--branco); transition: transform 0.35s var(--suave); }
+    .aberto .abre i:first-of-type { transform: translateY(5.5px) rotate(45deg); }
+    .aberto .abre i:last-of-type { transform: translateY(-5.5px) rotate(-45deg); }
+    nav { position: fixed; inset: 0; height: 100dvh; background: var(--preto); display: grid; align-content: end; padding: 130px var(--margem) 40px; visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0.3s; overflow-y: auto; }
+    .aberto nav { visibility: visible; opacity: 1; }
+    nav ul { flex-direction: column; gap: 0; }
+    nav a { font-size: clamp(1.7rem, 9vw, 2.6rem); font-weight: 860; font-stretch: 125%; text-transform: uppercase; line-height: 1.1; padding: 9px 0; letter-spacing: -0.02em; }
+    /* A barra compacta usa transform ao se esconder; aberta, nunca se esconde. */
+    .topo.aberto { transform: none; }
+  }
+</style>

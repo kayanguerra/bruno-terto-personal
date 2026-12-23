@@ -1,0 +1,83 @@
+---
+import Comparador from './Comparador.astro';
+import Pendente from './Pendente.astro';
+import { comparacoes, evolucoes, depoimentos, historias } from '../content/resultados';
+import { previa } from '../content/site';
+import { foto } from '../lib/fotos';
+const demo = foto('demonstracao-comparador.jpg');
+---
+<section class="secao" id="resultados">
+  <div class="caixa">
+    <header>
+      <h2 class="titulo" data-surge>Resultado se mostra com gente de verdade.</h2>
+      {previa && <p class="intro" data-surge>Este espaço é dos alunos do Bruno. Ele só recebe fotos, números e relatos reais, publicados com autorização.</p>}
+    </header>
+
+    <div class="grade">
+      <div class="comparacoes">
+        {comparacoes.map((c) => (
+          <figure data-surge>
+            <Comparador antes={foto(c.antes)} depois={foto(c.depois)} altAntes={`${c.aluno} antes do acompanhamento`} altDepois={`${c.aluno} depois do acompanhamento`} />
+            <figcaption><b>{c.aluno}</b>, {c.periodo}</figcaption>
+          </figure>
+        ))}
+        {previa && comparacoes.length === 0 && (
+          <figure data-surge>
+            <Comparador demo antes={demo} depois={demo} altAntes="Barra em uma academia vazia, em preto e branco" altDepois="A mesma foto da barra, em cores" />
+            <figcaption><Pendente>Demonstração: a mesma foto de uma barra com dois tratamentos. Não é resultado de aluno.</Pendente></figcaption>
+          </figure>
+        )}
+      </div>
+
+      <div class="lado">
+        {(evolucoes.length > 0 || previa) && (
+          <div data-surge>
+            <h3>Evolução física</h3>
+            <table>
+              <thead><tr><th scope="col">Medida</th><th scope="col">Antes</th><th scope="col">Depois</th></tr></thead>
+              <tbody>
+                {evolucoes.map((e) => <tr><th scope="row">{e.medida}<small>{e.aluno}, {e.periodo}</small></th><td>{e.antes}</td><td class="hoje">{e.depois}</td></tr>)}
+                {evolucoes.length === 0 && ['Carga', 'Medidas', 'Condicionamento'].map((m) => <tr class="vazia"><th scope="row">{m}</th><td><span class="sr">sem dado</span></td><td><span class="sr">sem dado</span></td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {(depoimentos.length > 0 || previa) && (
+          <div data-surge>
+            <h3>Depoimentos</h3>
+            {depoimentos.map((d) => <blockquote><p>{d.texto}</p><cite>{d.aluno}</cite></blockquote>)}
+            {depoimentos.length === 0 && <Pendente>O primeiro depoimento entra aqui, com o nome do aluno</Pendente>}
+          </div>
+        )}
+        {(historias.length > 0 || previa) && (
+          <div data-surge>
+            <h3>Histórias de transformação</h3>
+            {historias.map((h) => <article><h4>{h.titulo}</h4><p>{h.texto}</p><cite>{h.aluno}</cite></article>)}
+            {historias.length === 0 && <Pendente>Relato de um aluno: ponto de partida, percurso e hoje</Pendente>}
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  section { background: var(--grafite-900); }
+  header { display: grid; gap: 20px; max-width: 1000px; margin-bottom: clamp(36px, 5vw, 72px); }
+  .grade { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .comparacoes, .lado { display: grid; gap: clamp(32px, 3.4vw, 48px); }
+  figcaption { margin-top: 14px; color: var(--cinza); }
+  h3 { font-size: 1.25rem; font-weight: 750; font-stretch: 115%; margin-bottom: 14px; line-height: 1.2; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; font-weight: 400; padding: 12px 8px 12px 0; border-bottom: 1px solid var(--grafite-600); }
+  thead th { color: var(--cinza); font-size: 0.9375rem; padding-top: 0; }
+  tbody th { font-weight: 600; }
+  th small { display: block; color: var(--cinza); font-weight: 400; }
+  .hoje { color: var(--amarelo); font-weight: 750; }
+  .vazia td::after { content: ''; display: block; width: 44px; border-bottom: 2px dashed #6d6d67; }
+  blockquote p { font-size: 1.1875rem; line-height: 1.5; }
+  blockquote + blockquote, article + article { margin-top: 24px; }
+  cite { display: block; font-style: normal; color: var(--cinza); margin-top: 8px; }
+  h4 { margin: 0 0 6px; font-size: 1.125rem; }
+  @media (max-width: 899px) { .grade { grid-template-columns: minmax(0, 1fr); } }
+</style>

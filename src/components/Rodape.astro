@@ -1,0 +1,36 @@
+---
+import { site, previa } from '../content/site';
+import { caminho } from '../lib/caminho';
+const ano = new Date().getFullYear();
+const c = site.contato;
+---
+<footer>
+  <div class="caixa">
+    <p><b>{site.nome}</b> {site.profissao}{site.sobre.cref && `, ${site.sobre.cref}`}</p>
+    <p class="links"><a href={caminho('privacidade/')}>Política de privacidade</a><span>© {ano}</span></p>
+    {previa && <p class="versao">Versão de aprovação, fora dos buscadores.</p>}
+  </div>
+</footer>
+{c.whatsapp && (
+  <a class="flutua" href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener" data-flutua>WhatsApp</a>
+)}
+
+<script>
+  // O botão flutuante sai de cena quando a seção de contato já está na tela.
+  const flutua = document.querySelector('[data-flutua]');
+  const contato = document.querySelector('#contato');
+  if (flutua && contato) {
+    new IntersectionObserver(([e]) => flutua.classList.toggle('some', e.isIntersecting)).observe(contato);
+  }
+</script>
+
+<style>
+  footer { padding-block: 44px; font-size: 0.9375rem; color: var(--cinza); }
+  .caixa { display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between; }
+  b { color: var(--branco); font-weight: 750; }
+  .links { display: flex; gap: 24px; }
+  a { text-underline-offset: 4px; }
+  .versao { flex-basis: 100%; }
+  .flutua { position: fixed; right: 20px; bottom: 20px; z-index: 15; min-height: 56px; display: grid; place-items: center; padding: 0 24px; background: var(--amarelo); color: var(--preto); font-weight: 800; font-stretch: 112%; text-decoration: none; clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 15px); transition: opacity 0.3s, visibility 0.3s; }
+  .some { opacity: 0; visibility: hidden; }
+</style>

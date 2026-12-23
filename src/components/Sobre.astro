@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import Pendente from './Pendente.astro';
+import { site, previa } from '../content/site';
+import { foto } from '../lib/fotos';
+const { sobre } = site;
+const ficha = [
+  { campo: 'Registro profissional', valor: sobre.cref ? [sobre.cref] : [], falta: 'Número do CREF' },
+  { campo: 'Formação', valor: sobre.formacao, falta: 'Curso e instituição' },
+  { campo: 'Certificações', valor: sobre.certificacoes, falta: 'Cursos e certificados' },
+  { campo: 'Experiência', valor: sobre.experiencia ? [sobre.experiencia] : [], falta: 'Tempo e locais de atuação' },
+  { campo: 'Especialidades', valor: sobre.especialidades, falta: 'Áreas de atuação' },
+].filter((f) => previa || f.valor.length > 0);
+---
+<section class="secao" id="sobre">
+  <div class="caixa grade">
+    <figure data-surge>
+      <div class="cortada"><Image class="foto" src={foto(sobre.foto)} alt={sobre.ilustrativa ? 'Homem de costas em um estúdio de treino' : site.nome} widths={[480, 800, 1200, 1600]} sizes="(max-width: 899px) 180vw, 84vw" /></div>
+      {sobre.ilustrativa && <figcaption>Imagem ilustrativa. <Pendente>Entra aqui o retrato do Bruno</Pendente></figcaption>}
+    </figure>
+    <div class="texto">
+      <h2 class="titulo" data-surge>{sobre.titulo}</h2>
+      <div class="corpo" data-surge>
+        {sobre.paragrafos.map((p) => <p>{p}</p>)}
+        {!sobre.textoAprovado && <Pendente>Texto provisório, para o Bruno revisar</Pendente>}
+      </div>
+      {ficha.length > 0 && (
+        <dl data-surge>
+          {ficha.map((f) => (
+            <div>
+              <dt>{f.campo}</dt>
+              <dd>{f.valor.length > 0 ? f.valor.map((v) => <span>{v}</span>) : <Pendente>{f.falta}</Pendente>}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grade { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 120px); align-items: start; }
+  figure > div { aspect-ratio: 4 / 5; }
+  figure :global(img) { object-position: 46% 50%; }
+  figcaption { margin-top: 14px; font-size: 0.875rem; color: var(--cinza); display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  .texto { padding-top: clamp(0px, 5vw, 80px); }
+  .corpo { margin: clamp(24px, 3vw, 40px) 0 clamp(36px, 4vw, 56px); display: grid; gap: 18px; justify-items: start; max-width: 58ch; font-size: 1.125rem; color: #dcdcd6; }
+  dl > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 6px 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--grafite-600); }
+  dt { font-weight: 650; }
+  dd span { display: block; }
+  dd :global(.pendente) { display: inline-block; }
+  @media (max-width: 899px) { .grade { grid-template-columns: minmax(0, 1fr); } .texto { padding-top: 0; } }
+  @media (max-width: 520px) { dl > div { grid-template-columns: minmax(0, 1fr); } }
+</style>

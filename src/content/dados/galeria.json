@@ -1,0 +1,76 @@
+{
+  "fotos": [
+    {
+      "foto": "/fotos/galeria-02.jpg",
+      "categoria": "Treinamento funcional",
+      "alt": "Mulher treina com cordas navais em um galpão escuro",
+      "ilustrativa": true
+    },
+    {
+      "foto": "/fotos/galeria-04.jpg",
+      "categoria": "Exercícios",
+      "alt": "Homem salta com uma bola medicinal acima da cabeça",
+      "ilustrativa": true
+    },
+    {
+      "foto": "/fotos/galeria-05.jpg",
+      "categoria": "Performance física",
+      "alt": "Atleta agacha com a barra apoiada nos ombros",
+      "ilustrativa": true
+    },
+    {
+      "foto": "/fotos/galeria-03.jpg",
+      "categoria": "Academia",
+      "alt": "Argola de madeira pendurada em uma academia vazia",
+      "ilustrativa": true
+    },
+    {
+      "foto": "/fotos/galeria-01.jpg",
+      "categoria": "Musculação",
+      "alt": "Mulher se prepara para levantar uma barra do chão",
+      "ilustrativa": true
+    },
+    {
+      "foto": "/fotos/galeria-07.jpg",
+      "categoria": "Musculação",
+      "alt": "Homem sentado no banco com um halter em cada mão",
+      "ilustrativa": true
+    },
+    {
+      "foto": "/fotos/galeria-08.jpg",
+      "categoria": "Treinamento funcional",
+      "alt": "Homem movimenta cordas navais em direção à câmera",
+      "ilustrativa": true
+    },
+    {
+      "foto": "/fotos/galeria-06.jpg",
+      "categoria": "Acompanhamento",
+      "alt": "Treinadora orienta um homem durante flexões no solo",
+      "ilustrativa": true
+    },
+    {
+      "foto": "/fotos/galeria-10.jpg",
+      "categoria": "Exercícios",
+      "alt": "Homem suspenso nas argolas",
+      "ilustrativa": true
+    },
+    {
+      "foto": "/fotos/galeria-09.jpg",
+      "categoria": "Academia",
+      "alt": "Fileira de kettlebells ao lado de um suporte",
+      "ilustrativa": true
+    },
+    {
+      "foto": "/fotos/galeria-12.jpg",
+      "categoria": "Acompanhamento",
+      "alt": "Treinador observa uma aluna erguer a barra",
+      "ilustrativa": true
+    },
+    {
+      "foto": "/fotos/galeria-11.jpg",
+      "categoria": "Performance física",
+      "alt": "Atleta ergue um kettlebell sob um foco de luz",
+      "ilustrativa": true
+    }
+  ]
+}

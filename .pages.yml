@@ -1,0 +1,167 @@
+# Painel de edição em https://app.pagescms.org
+media:
+  - name: fotos
+    label: Fotos
+    icon: Image01
+    input: src/assets/fotos
+    output: /fotos
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 15MB
+
+settings:
+  commit:
+    identity: user
+
+content:
+  - name: geral
+    label: Abertura e geral
+    icon: Home01
+    type: file
+    path: src/content/dados/geral.json
+    operations: false
+    fields:
+      - { name: modoPrevia, label: Modo de prévia, type: boolean, description: "Ligado: mostra o que falta preencher e pede para o site ficar fora do Google. Desligado: site público, sem nada pendente à vista." }
+      - { name: nome, label: Nome, type: string, required: true }
+      - { name: profissao, label: Profissão, type: string, required: true }
+      - { name: frase, label: Frase principal, type: string, required: true, list: { min: 1, max: 3 }, description: "Cada item é uma linha da frase. Use até 14 letras por linha." }
+      - { name: apoio, label: Frase complementar, type: string, required: true }
+      - { name: fotoAbertura, label: Foto da abertura, type: image, required: true, description: "Horizontal, com pelo menos 2000 pixels de largura e a pessoa à direita." }
+      - { name: fotoAberturaIlustrativa, label: A foto é ilustrativa, type: boolean, description: "Desligue quando a foto for do Bruno." }
+      - { name: descricaoSeo, label: Descrição no Google, type: text, required: true, options: { maxlength: 160 } }
+
+  - name: sobre
+    label: Sobre o Bruno
+    icon: User
+    type: file
+    path: src/content/dados/sobre.json
+    operations: false
+    fields:
+      - { name: foto, label: Foto, type: image, required: true, description: "Vertical fica melhor." }
+      - { name: fotoIlustrativa, label: A foto é ilustrativa, type: boolean, description: "Desligue quando a foto for do Bruno." }
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: paragrafos, label: Apresentação, type: text, required: true, list: { min: 1 }, description: "Cada item é um parágrafo." }
+      - { name: textoAprovado, label: Texto aprovado pelo Bruno, type: boolean }
+      - { name: cref, label: CREF, type: string, description: "Exemplo: CREF 000000-G/SP" }
+      - { name: formacao, label: Formação, type: string, list: true }
+      - { name: certificacoes, label: Certificações, type: string, list: true }
+      - { name: experiencia, label: Experiência, type: string }
+      - { name: especialidades, label: Especialidades, type: string, list: true }
+
+  - name: servicos
+    label: Serviços
+    icon: Dumbbell01
+    type: file
+    path: src/content/dados/servicos.json
+    operations: false
+    fields:
+      - name: servicos
+        label: Serviços
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.nome}" } }
+        fields:
+          - { name: nome, label: Nome, type: string, required: true }
+          - { name: grupo, label: Grupo, type: select, required: true, options: { values: [Formato, Objetivo] } }
+          - { name: descricao, label: Descrição, type: text, required: true, options: { maxlength: 110 } }
+          - { name: foto, label: Foto, type: image, required: true }
+          - name: foco
+            label: Ponto principal da foto
+            type: object
+            description: "O que nunca pode ser cortado. 50 e 50 é o centro."
+            fields:
+              - { name: x, label: "Horizontal (0 esquerda, 100 direita)", type: number, default: 50, options: { min: 0, max: 100 } }
+              - { name: y, label: "Vertical (0 topo, 100 base)", type: number, default: 50, options: { min: 0, max: 100 } }
+          - { name: confirmado, label: Confirmado pelo Bruno, type: boolean, default: false, description: "Só serviço confirmado aparece no site público." }
+
+  - name: metodo
+    label: Método
+    icon: Route01
+    type: file
+    path: src/content/dados/metodo.json
+    operations: false
+    fields:
+      - { name: validado, label: Validado pelo Bruno, type: boolean, description: "Sem isso, a seção não aparece no site público." }
+      - name: etapas
+        label: Etapas
+        type: object
+        list: { min: 1, max: 6, collapsible: { collapsed: true, summary: "{index}. {fields.nome}" } }
+        fields:
+          - { name: nome, label: Nome, type: string, required: true }
+          - { name: texto, label: Texto, type: text, required: true }
+          - { name: foto, label: Foto, type: image, required: true }
+
+  - name: resultados
+    label: Resultados de alunos
+    icon: Award01
+    type: file
+    path: src/content/dados/resultados.json
+    operations: false
+    fields:
+      - name: comparacoes
+        label: Antes e depois
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.aluno}" } }
+        fields:
+          - { name: aluno, label: Nome do aluno, type: string, required: true }
+          - { name: periodo, label: Período, type: string, required: true, description: "Exemplo: 6 meses" }
+          - { name: antes, label: Foto de antes, type: image, required: true }
+          - { name: depois, label: Foto de depois, type: image, required: true }
+          - &autorizado { name: autorizado, label: O aluno autorizou por escrito, type: boolean, default: false, description: "Sem autorização, não aparece no site. Atenção: a foto enviada já fica pública no GitHub, então só envie depois de ter a autorização." }
+      - name: evolucoes
+        label: Evolução física
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.medida}, {fields.aluno}" } }
+        fields:
+          - { name: medida, label: Medida, type: string, required: true, description: "Exemplo: Agachamento" }
+          - { name: antes, label: Antes, type: string, required: true }
+          - { name: depois, label: Depois, type: string, required: true }
+          - { name: aluno, label: Nome do aluno, type: string, required: true }
+          - { name: periodo, label: Período, type: string, required: true }
+          - *autorizado
+      - name: depoimentos
+        label: Depoimentos
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.aluno}" } }
+        fields:
+          - { name: aluno, label: Nome do aluno, type: string, required: true }
+          - { name: texto, label: Depoimento, type: text, required: true }
+          - *autorizado
+      - name: historias
+        label: Histórias de transformação
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.titulo}" } }
+        fields:
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: texto, label: História, type: text, required: true }
+          - { name: aluno, label: Nome do aluno, type: string, required: true }
+          - *autorizado
+
+  - name: galeria
+    label: Galeria
+    icon: Image02
+    type: file
+    path: src/content/dados/galeria.json
+    operations: false
+    fields:
+      - name: fotos
+        label: Fotos
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{index}. {fields.categoria}: {fields.alt}" } }
+        fields:
+          - { name: foto, label: Foto, type: image, required: true }
+          - { name: categoria, label: Categoria, type: select, required: true, options: { values: [Musculação, Treinamento funcional, Academia, Exercícios, Performance física, Acompanhamento] } }
+          - { name: alt, label: Descrição da foto, type: string, required: true, description: "O que aparece na foto, para quem usa leitor de tela." }
+          - { name: ilustrativa, label: A foto é ilustrativa, type: boolean, default: false, description: "Ligue se não for uma foto do Bruno ou de alunos dele." }
+
+  - name: contato
+    label: Contato
+    icon: Call
+    type: file
+    path: src/content/dados/contato.json
+    operations: false
+    fields:
+      - { name: whatsapp, label: WhatsApp, type: string, description: "Com DDD. Exemplo: (11) 91234-5678" }
+      - { name: instagram, label: Instagram, type: string, description: "Exemplo: @perfil" }
+      - { name: email, label: E-mail, type: string }
+      - { name: localizacao, label: Onde atende, type: string }
+      - { name: formularioEndpoint, label: Endereço do formulário, type: string, description: "Opcional. Sem ele, o formulário abre o WhatsApp com a mensagem pronta." }

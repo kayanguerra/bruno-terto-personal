@@ -1,0 +1,9 @@
+---
+/** Aviso de conteúdo que falta. Só existe na versão de aprovação. */
+import { previa } from '../content/site';
+---
+{previa && <span class="pendente"><slot /></span>}
+
+<style>
+  .pendente { display: inline-block; font-size: 0.875rem; line-height: 1.35; color: var(--cinza); border: 1px dashed #6d6d67; padding: 5px 10px; }
+</style>

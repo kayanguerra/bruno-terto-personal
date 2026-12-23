@@ -1,0 +1,7 @@
+---
+import Texto from '../layouts/Texto.astro';
+import { caminho } from '../lib/caminho';
+---
+<Texto titulo="Página não encontrada" descricao="Este endereço não existe." cabecalho="Esta página não existe." indexar={false}>
+  <p>O endereço pode ter mudado. <a href={caminho()}>Volte para o início</a> e siga pelo menu.</p>
+</Texto>

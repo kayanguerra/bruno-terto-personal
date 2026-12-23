@@ -1,0 +1,34 @@
+---
+import CartaoServico from './CartaoServico.astro';
+import Pendente from './Pendente.astro';
+import { gruposDeServico } from '../content/servicos';
+---
+<section class="secao" id="servicos">
+  <div class="caixa">
+    <header>
+      <h2 class="titulo" data-surge>Escolha o formato. Defina o objetivo.</h2>
+      <div data-surge>
+        <p class="intro">Marque o que faz sentido para você. A escolha vai junto com a sua mensagem, e a conversa já começa no ponto certo.</p>
+        <Pendente>Opções de serviço a confirmar com o Bruno</Pendente>
+      </div>
+    </header>
+    {gruposDeServico.map((g) => (
+      <div class="grupo">
+        <h3>{g.titulo}</h3>
+        <ul>{g.lista.map((s, i) => <li data-surge style={`--i:${i}`}><CartaoServico servico={s} /></li>)}</ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  section { background: var(--grafite-900); }
+  header { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px clamp(32px, 6vw, 96px); align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+  header > div { display: grid; gap: 16px; justify-items: start; }
+  .grupo + .grupo { margin-top: clamp(40px, 5vw, 64px); }
+  h3 { color: var(--amarelo); font-size: 1.25rem; font-weight: 750; font-stretch: 115%; margin-bottom: 18px; }
+  ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 1099px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 899px) { header { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 599px) { ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--margem) * -1); padding-inline: var(--margem); scroll-padding-inline: var(--margem); } li { scroll-snap-align: start; } }
+</style>

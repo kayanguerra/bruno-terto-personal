@@ -1,0 +1,52 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import arquivoFonte from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import { site } from '../content/site';
+import { caminho } from '../lib/caminho';
+
+interface Props { titulo: string; descricao: string; indexar?: boolean }
+const { titulo, descricao, indexar = true } = Astro.props;
+const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : null;
+const { contato } = site;
+
+const dados = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.nome,
+  jobTitle: site.profissao,
+  ...(canonica && { url: canonica }),
+  ...(contato.instagram && { sameAs: [`https://www.instagram.com/${contato.instagram}/`] }),
+  ...(contato.whatsapp && { telephone: `+${contato.whatsapp}` }),
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>{titulo}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descricao} />
+    {(site.modoPrevia || !indexar) && <meta name="robots" content="noindex, nofollow" />}
+    {canonica && <link rel="canonical" href={canonica} />}
+    <meta name="theme-color" content="#080808" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    {canonica && <meta property="og:url" content={canonica} />}
+    {Astro.site && <meta property="og:image" content={new URL(caminho('og.jpg'), Astro.site).href} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={caminho('favicon.png')} type="image/png" />
+    <link rel="preload" href={arquivoFonte} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(dados)} />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <slot />
+    <script>
+      import '../scripts/surge.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+{
+  "servicos": [
+    {
+      "nome": "Personal trainer presencial",
+      "grupo": "Formato",
+      "descricao": "Treino lado a lado, com correção de execução em cada série.",
+      "foto": "/fotos/presencial.jpg",
+      "foco": {
+        "x": 72,
+        "y": 50
+      },
+      "confirmado": false
+    },
+    {
+      "nome": "Consultoria de treinamento",
+      "grupo": "Formato",
+      "descricao": "Análise do treino que você já faz e orientação sobre o que mudar.",
+      "foto": "/fotos/consultoria.jpg",
+      "foco": {
+        "x": 60,
+        "y": 60
+      },
+      "confirmado": false
+    },
+    {
+      "nome": "Treinamento individualizado",
+      "grupo": "Formato",
+      "descricao": "Programa montado para o seu nível, a sua rotina e o seu objetivo.",
+      "foto": "/fotos/individualizado.jpg",
+      "foco": {
+        "x": 50,
+        "y": 38
+      },
+      "confirmado": false
+    },
+    {
+      "nome": "Acompanhamento online",
+      "grupo": "Formato",
+      "descricao": "Planejamento e ajustes à distância, para treinar onde você estiver.",
+      "foto": "/fotos/online.jpg",
+      "foco": {
+        "x": 34,
+        "y": 50
+      },
+      "confirmado": false
+    },
+    {
+      "nome": "Hipertrofia",
+      "grupo": "Objetivo",
+      "descricao": "Treino de força voltado ao ganho de massa muscular.",
+      "foto": "/fotos/hipertrofia.jpg",
+      "foco": {
+        "x": 40,
+        "y": 8
+      },
+      "confirmado": false
+    },
+    {
+      "nome": "Emagrecimento",
+      "grupo": "Objetivo",
+      "descricao": "Força e gasto energético combinados em um ritmo sustentável.",
+      "foto": "/fotos/emagrecimento.jpg",
+      "foco": {
+        "x": 19,
+        "y": 50
+      },
+      "confirmado": false
+    },
+    {
+      "nome": "Condicionamento físico",
+      "grupo": "Objetivo",
+      "descricao": "Mais fôlego e resistência para o esporte e para o dia.",
+      "foto": "/fotos/condicionamento.jpg",
+      "foco": {
+        "x": 50,
+        "y": 10
+      },
+      "confirmado": false
+    },
+    {
+      "nome": "Qualidade de vida",
+      "grupo": "Objetivo",
+      "descricao": "Mobilidade, força e disposição para a rotina.",
+      "foto": "/fotos/qualidade-de-vida.jpg",
+      "foco": {
+        "x": 62,
+        "y": 30
+      },
+      "confirmado": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import Abertura from '../components/Abertura.astro';
+import Sobre from '../components/Sobre.astro';
+import Servicos from '../components/Servicos.astro';
+import Metodo from '../components/Metodo.astro';
+import Resultados from '../components/Resultados.astro';
+import Galeria from '../components/Galeria.astro';
+import Contato from '../components/Contato.astro';
+import Rodape from '../components/Rodape.astro';
+import { site } from '../content/site';
+import { mostra } from '../lib/secoes';
+---
+<Base titulo={`${site.nome} | ${site.profissao}`} descricao={site.descricaoSeo}>
+  <Topo />
+  <main id="conteudo">
+    <Abertura />
+    <Sobre />
+    {mostra('servicos') && <Servicos />}
+    {mostra('metodo') && <Metodo />}
+    {mostra('resultados') && <Resultados />}
+    {mostra('galeria') && <Galeria />}
+    <Contato />
+  </main>
+  <Rodape />
+</Base>

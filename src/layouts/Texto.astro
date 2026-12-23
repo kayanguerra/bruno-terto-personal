@@ -1,0 +1,24 @@
+---
+import Base from './Base.astro';
+import Topo from '../components/Topo.astro';
+import Rodape from '../components/Rodape.astro';
+import { caminho } from '../lib/caminho';
+interface Props { titulo: string; descricao: string; cabecalho: string; indexar?: boolean }
+const { cabecalho, ...seo } = Astro.props;
+---
+<Base {...seo}>
+  <Topo base={caminho()} />
+  <main id="conteudo" class="caixa">
+    <h1 class="titulo">{cabecalho}</h1>
+    <slot />
+  </main>
+  <Rodape />
+</Base>
+
+<style>
+  main { padding-block: 230px var(--secao); min-height: 80svh; }
+  main > :global(h2) { font-size: 1.375rem; font-weight: 750; font-stretch: 112%; margin: 40px 0 10px; }
+  main > :global(.pendente) { margin-top: 24px; }
+  main > :global(p) { max-width: 66ch; color: #dcdcd6; margin-top: 16px; }
+  @media (max-width: 899px) { main { padding-top: 170px; } }
+</style>

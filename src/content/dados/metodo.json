@@ -1,0 +1,35 @@
+{
+  "validado": false,
+  "etapas": [
+    {
+      "nome": "Avaliação inicial",
+      "texto": "Conversa sobre histórico, rotina e limitações, para saber de onde você parte.",
+      "foto": "/fotos/metodo-1-avaliacao.jpg"
+    },
+    {
+      "nome": "Identificação dos objetivos",
+      "texto": "O que você quer, em quanto tempo e quanto da semana pode dedicar a isso.",
+      "foto": "/fotos/metodo-2-objetivos.jpg"
+    },
+    {
+      "nome": "Planejamento individualizado",
+      "texto": "Exercícios, cargas e frequência organizados em um plano só seu.",
+      "foto": "/fotos/metodo-3-planejamento.jpg"
+    },
+    {
+      "nome": "Execução dos treinamentos",
+      "texto": "O plano vai para a prática, com atenção à técnica antes da carga.",
+      "foto": "/fotos/metodo-4-execucao.jpg"
+    },
+    {
+      "nome": "Acompanhamento",
+      "texto": "Correções e ajustes ao longo das semanas, conforme o corpo responde.",
+      "foto": "/fotos/metodo-5-acompanhamento.jpg"
+    },
+    {
+      "nome": "Monitoramento da evolução",
+      "texto": "Comparação com o ponto de partida para decidir o próximo passo.",
+      "foto": "/fotos/metodo-6-evolucao.jpg"
+    }
+  ]
+}
